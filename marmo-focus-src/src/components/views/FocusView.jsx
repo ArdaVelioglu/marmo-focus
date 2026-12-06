@@ -46,7 +46,10 @@ export default function FocusView({ timer, onGoShop }) {
     <div className="pb-6">
       <header className="flex items-center justify-between px-5 pt-7">
         <div className="flex items-center gap-2.5 select-none" aria-label="Marmo Focus">
-          <Logo size={34} />
+          {/* hairline + soft shadow lift the blue-gray icon off the cream header; the icon art stays untouched */}
+          <span className="flex" style={{ filter: 'drop-shadow(0 0 0.75px rgba(38,46,58,.75)) drop-shadow(0 2px 6px rgba(38,46,58,.38))' }}>
+            <Logo size={34} />
+          </span>
           <span className="font-rounded text-[19px] font-bold tracking-tight">Marmo</span>
         </div>
         <div className="flex items-center gap-2">
@@ -458,30 +461,33 @@ const fmtLong = (ms) => {
   return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** App logo (C1 "glowing ring"): sleeping Marmo inside a focus-timer ring. Same art as public/icon.svg. */
+/** App logo: sleeping Mango inside a warm focus-timer ring on blue-gray. Same art as public/icon.svg. */
 export function Logo({ size = 30 }) {
   const id = useId().replace(/:/g, '');
-  const C = 2 * Math.PI * 38;
+  const C = 2 * Math.PI * 440;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 1024 1024" aria-hidden="true">
       <defs>
-        <linearGradient id={`lb${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2c3356" /><stop offset="1" stopColor="#191d2c" /></linearGradient>
-        <linearGradient id={`lr${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffd27a" /><stop offset=".5" stopColor="#ff9b5e" /><stop offset="1" stopColor="#ff6f91" /></linearGradient>
-        <filter id={`lg${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-        <clipPath id={`lc${id}`}><rect width="100" height="100" rx="22.5" /></clipPath>
+        <linearGradient id={`lb${id}`} x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stopColor="#8592a0" /><stop offset="1" stopColor="#5f6b78" /></linearGradient>
+        <linearGradient id={`lr${id}`} x1="1" y1="0" x2="0" y2="1"><stop offset=".25" stopColor="#fff4e4" /><stop offset="1" stopColor="#ff9b5e" /></linearGradient>
+        <filter id={`lg${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        <clipPath id={`lc${id}`}><rect width="1024" height="1024" rx="230.4" /></clipPath>
       </defs>
       <g clipPath={`url(#lc${id})`}>
-        <rect width="100" height="100" fill={`url(#lb${id})`} />
-        <circle cx="50" cy="51" r="38" fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth="7" />
-        <circle cx="50" cy="51" r="38" fill="none" stroke={`url(#lr${id})`} strokeWidth="7" strokeLinecap="round"
-          strokeDasharray={`${C * 0.62} 999`} transform="rotate(-90 50 51)" filter={`url(#lg${id})`} />
-        <g transform="translate(50 53) scale(.88) translate(-60 -52)">
+        <rect width="1024" height="1024" fill={`url(#lb${id})`} />
+        <circle cx="512" cy="512" r="440" fill="none" stroke="rgba(244,236,220,0.2)" strokeWidth="56" />
+        <circle cx="512" cy="512" r="440" fill="none" stroke={`url(#lr${id})`} strokeWidth="56" strokeLinecap="round"
+          strokeDasharray={`${C * 0.7} 9999`} transform="rotate(-90 512 512)" filter={`url(#lg${id})`} />
+        <g transform="translate(512 527) scale(8.3) translate(-60 -52)">
           <g fill="#fffbf4"><circle cx="31" cy="44" r="11" /><circle cx="22" cy="50" r="9" /><circle cx="25" cy="59" r="7.5" /><circle cx="89" cy="44" r="11" /><circle cx="98" cy="50" r="9" /><circle cx="95" cy="59" r="7.5" /></g>
           <g fill="#f9cdc8"><circle cx="34" cy="50" r="5" /><circle cx="86" cy="50" r="5" /></g>
           <circle cx="60" cy="52" r="27" fill="#ad9078" /><ellipse cx="60" cy="58" rx="19.5" ry="18.5" fill="#f5dec4" /><ellipse cx="60" cy="33.5" rx="6.5" ry="4" fill="#fffbf4" />
           <g stroke="#2b1d16" strokeWidth="2.6" fill="none" strokeLinecap="round"><path d="M45 57.5 Q50 62 55 57.5" /><path d="M65 57.5 Q70 62 75 57.5" /></g>
-          <ellipse cx="60" cy="65" rx="2.4" ry="1.7" fill="#e08c88" />
+          <ellipse cx="60" cy="65" rx="2.4" ry="1.7" fill="#e08c88" /><path d="M57 71 Q60 72 63 71" stroke="#8a5446" strokeWidth="1.5" fill="none" strokeLinecap="round" />
           <ellipse cx="45" cy="65.5" rx="4.5" ry="2.8" fill="#ff9fa0" opacity=".75" /><ellipse cx="75" cy="65.5" rx="4.5" ry="2.8" fill="#ff9fa0" opacity=".75" />
+        </g>
+        <g fontFamily="Nunito, 'Arial Rounded MT Bold', sans-serif" fontWeight="900" fill="#f4ecdc">
+          <text x="620" y="290" fontSize="90">z</text><text x="684.5" y="230" fontSize="57" opacity=".7">z</text>
         </g>
       </g>
     </svg>

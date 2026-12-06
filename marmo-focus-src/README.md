@@ -193,6 +193,7 @@ Wrap UI text in `t('English text', { vars })` (or `tp(n, one, other)` for plural
 | **5-minute sessions.** The shortest session is now 5 minutes (new 5m preset). Sessions up to 15 min pay 1 coin per minute; the bonus curve above 15 min is unchanged. | `lib/economy.js` |
 | **Era preview.** Tap a locked era on the Journey tab to see its room and every item it adds to the Shop. | `views/JourneyView.jsx` |
 | **New screenshots** from 1.8.1 at App Store size (1290×2796). | `docs/screenshots/` |
+| **New app icon.** Mango asleep inside a warm orange focus ring on blue-gray, replacing the 1.7 icon. All sizes are drawn from one vector source (`public/icon.svg`). The header logo uses the same art, with a hairline shadow so it stands out on the cream background. | `ios/App/App/Assets.xcassets/AppIcon.appiconset/`, `assets/app-store/AppIcon-1024.png`, `public/icon.svg`, `public/*.png`, `FocusView.jsx` (`Logo`) |
 | **Privacy manifest** (`PrivacyInfo.xcprivacy`) for the app and the shield extension: no tracking, no data collected, UserDefaults for the app's own / App Group data. | `ios/App/App/`, `ios/App/MarmoShield/` |
 
 Release steps, App Store Connect answers and the security/legal review: [`APP_STORE_CHECKLIST.md`](APP_STORE_CHECKLIST.md).
