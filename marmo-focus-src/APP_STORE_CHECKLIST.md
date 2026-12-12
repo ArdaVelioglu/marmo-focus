@@ -63,6 +63,8 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 > App blocking (Family Controls) is off by default and never prompted automatically. Turn on the "Block apps" switch on the Focus screen (or Settings → App Blocking): Apple's Screen Time permission alert appears directly, then pick apps in Apple's picker. While a focus session runs, those apps show a shield ("Mango is sleeping"); they unlock automatically when the session ends or is given up (a DeviceActivity monitor extension lifts the shield even if the app is closed). Authorization is individual (device owner only). The selection stays on the device as opaque tokens. The app collects no data: there is no server, analytics or advertising.
 >
 > Changes in 1.8.1: focus sessions can now be as short as 5 minutes; locked eras can be previewed; we removed an unfinished, disabled "Friends" feature and internal developer testing tools whose code was still included in 1.8.0. They were never reachable in the release build, and their code is no longer in the app.
+>
+> Since the previous submission (build 2): there is no longer a custom screen before Apple's Screen Time permission alert (guideline 5.1.1(iv)); app blocking starts only when you turn on the "Block apps" switch, which shows Apple's alert directly. The app also has a new icon.
 
 **Ekran görüntüleri:** 6.9" (1320×2868 veya 1290×2796) iPhone boyutu yeterli; `docs/screenshots/` ve tanıtım videosu (App Preview, 886×1920) hazır.
 
