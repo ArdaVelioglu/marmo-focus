@@ -25,7 +25,6 @@ export const DEFAULT_SETTINGS = {
 const idleTimer = (minutes) => ({ mode: 'focus', status: 'idle', minutes, endsAt: 0, remaining: minutes * 60000 });
 
 const initial = {
-  blockAsked: false,             // iOS: the one-time "block distracting apps?" prompt was shown
   profile: null,                 // null → onboarding. { mode: 'guest' | 'local', name }
   petName: DEFAULT_PET_NAME,
   coins: 0,
@@ -223,7 +222,6 @@ function reducer(state, a) {
     case 'atmosphere': return { ...state, atmosphere: { ...state.atmosphere, ...a.patch } };
 
     // ---- settings ----
-    case 'blockAsked': return { ...state, blockAsked: true };
     case 'settings': return { ...state, settings: { ...state.settings, ...a.patch } };
 
     case 'reset': return { ...initial, profile: state.profile, petName: state.petName, settings: state.settings, tasks: state.tasks, lastBonusDay: state.lastBonusDay };
