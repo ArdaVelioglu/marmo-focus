@@ -334,8 +334,4 @@ export const UI = [
   ["This app is locked until your focus session ends at {time}.", "このアプリは集中セッションが終わる {time} までロックされています。", "Esta app está bloqueada hasta que termine tu sesión de concentración a las {time}.", "Questa app è bloccata fino alla fine della sessione di concentrazione alle {time}."],
   ["Block apps", "アプリをブロック", "Bloquear apps", "Blocca app"],
   ["Off", "オフ", "Desactivado", "Disattivato"],
-  ["Block distracting apps?", "気が散るアプリをブロックしますか?", "¿Bloquear las apps que distraen?", "Bloccare le app che distraggono?"],
-  ["Lock social media, games or anything else while {pet} sleeps. They unlock on their own when the session ends.", "{pet}が眠っている間、SNSやゲームなどをロックします。セッションが終わると自動で解除されます。", "Bloquea redes sociales, juegos o lo que quieras mientras {pet} duerme. Se desbloquean solas cuando termina la sesión.", "Blocca social, giochi o qualsiasi altra cosa mentre {pet} dorme. Si sbloccano da sole quando la sessione finisce."],
-  ["Not Now", "今はしない", "Ahora no", "Non ora"],
-  ["You can change this any time on this screen or in Settings.", "この画面や設定からいつでも変更できます。", "Puedes cambiarlo cuando quieras en esta pantalla o en Ajustes.", "Puoi cambiarlo quando vuoi da questa schermata o nelle Impostazioni."],
 ];
