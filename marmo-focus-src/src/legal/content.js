@@ -31,7 +31,7 @@ export const PRIVACY = {
       'Your selection is stored only on your device, in storage shared with the app\'s own extensions that lock and unlock the apps. It is never sent anywhere. You can change it or turn the feature off in Settings, or remove the app\'s access in your iPhone\'s Screen Time settings.',
     ] },
     { h: 'Network access', p: [
-      'The app works offline. It does not load fonts, images or scripts from other services. When it runs as a website, your browser naturally contacts the site that serves the app, and the app may read that site\'s current time to check the device clock; this request carries no personal data.',
+      'The app works offline. It does not load fonts, images or scripts from other services. When it runs as a website, your browser naturally contacts the site that serves the app.',
     ] },
     { h: 'Children', p: [
       'The app is suitable for all ages and does not collect personal information from anyone, including children.',
