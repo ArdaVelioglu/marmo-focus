@@ -246,23 +246,6 @@ button { -webkit-user-select: none; user-select: none; }
 .hig-slider:focus-visible { outline: none; }
 .hig-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 35%, transparent); }
 
-/* ---------- Locked teaser: fog over a blurred preview ---------- */
-.teaser-art { filter: blur(7px) saturate(.6); transform: scale(1.06); }
-.teaser-fog {
-  background:
-    radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.45), transparent 60%),
-    radial-gradient(100% 70% at 80% 90%, rgba(255,255,255,.35), transparent 60%),
-    rgba(120,120,140,.28);
-}
-.dark .teaser-fog {
-  background:
-    radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.14), transparent 60%),
-    radial-gradient(100% 70% at 80% 90%, rgba(255,255,255,.1), transparent 60%),
-    rgba(10,10,20,.45);
-}
-@keyframes fog-drift { 0%,100% { background-position: 0 0, 0 0; } 50% { background-position: 18px -6px, -14px 8px; } }
-.teaser-fog { animation: fog-drift 9s ease-in-out infinite; }
-
 /* ---------- Weather ---------- */
 @keyframes rain-fall { from { transform: translate(0, 0); } to { transform: translate(-24px, 330px); } }
 @keyframes snow-fall {

@@ -54,17 +54,34 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 | **Export Compliance** | Şifreleme yok (Info.plist'te beyan edildi) |
 | **Sign-in required?** | Hayır — kullanıcı "Start as Guest" ile hemen başlar. |
 
-**App Review Notes (önerilen metin, 1.8.1):**
+**App Review Notes (1.8.1, build 4):** App Store Connect → sürüm sayfası → *App Review Information → Notes*
 
-> Marmo Focus works fully offline and needs no account: tap "Start as Guest" to begin. "Create a Profile" only stores a display name on the device. The shortest focus session is 5 minutes (tap the "5m" preset); when it ends, the marmoset wakes up and the session is rewarded with Banana Coins (virtual, cannot be bought or sold). If you leave the app during a session, a short grace period applies and a notification asks you to return.
+> Marmo Focus works fully offline and needs no account: tap "Start as Guest" to begin. "Create a Profile" only stores a display name on the device. The app has no server, no remote configuration, no analytics and makes no network requests, so nothing can be switched on or off after review. It behaves the same in every country, on every date and on every device.
 >
-> Everything in the app is visible from the four tabs (Focus, Journey, Shop, Settings). There are no hidden features, no secret gestures, no remote configuration and no server: the app makes no network requests. Later eras and their shop items unlock after a total amount of focus time (2, 5, 10, 18, 30, 45 and 65 hours). Nothing is hidden: on the Journey tab, tap any locked era to see a full preview of its room and every item it adds to the Shop, with prices.
+> EVERYTHING IS ON THE FOUR TABS
+> Focus, Journey, Shop and Settings. There are no hidden screens, secret gestures, codes or developer tools. The 1.8.0 Friends feature and developer tools were deleted from the code in 1.8.1.
 >
-> App blocking (Family Controls) is off by default and never prompted automatically. Turn on the "Block apps" switch on the Focus screen (or Settings → App Blocking): Apple's Screen Time permission alert appears directly, then pick apps in Apple's picker. While a focus session runs, those apps show a shield ("Mango is sleeping"); they unlock automatically when the session ends or is given up (a DeviceActivity monitor extension lifts the shield even if the app is closed). Authorization is individual (device owner only). The selection stays on the device as opaque tokens. The app collects no data: there is no server, analytics or advertising.
+> HOW TO SEE EVERY FEATURE
+> - Focus: tap "5m" and "Start focusing". When the session ends, the marmoset wakes up and you earn Banana Coins (virtual, cannot be bought or sold; there are no in-app purchases).  
+> - Leaving the app mid-session: after a short grace period the marmoset wakes up grumpy and the session pays no bonus. Locking the phone is fine.  
+> - Shop: spend coins on decorations and outfits. Items of locked eras are shown with their picture, name, description, price and unlock time.  
+> - Journey: later eras unlock after a total amount of focus time (2, 5, 10, 18, 30, 45 and 65 hours). This is the core progression, not hidden content. Tap any locked era to see a full preview of its room and every item it adds to the Shop.  
+> - Settings: theme, language, sounds, notifications, app blocking, data export and erase.  
 >
-> Changes in 1.8.1: focus sessions can now be as short as 5 minutes; locked eras can be previewed; we removed an unfinished, disabled "Friends" feature and internal developer testing tools whose code was still included in 1.8.0. They were never reachable in the release build, and their code is no longer in the app.
+> APP BLOCKING (Family Controls)
+> Off by default and never prompted automatically. Turn on the "Block apps" switch on the Focus screen or in Settings > App Blocking: Apple's Screen Time permission alert appears directly, then Apple's app picker. While a session runs, the chosen apps show a shield ("Mango is sleeping"); they unlock when the session ends or is given up, even if the app is closed (DeviceActivity monitor extension). Authorization is individual (device owner only); the selection stays on the device as opaque tokens.
 >
-> Since the previous submission (build 2): there is no longer a custom screen before Apple's Screen Time permission alert (guideline 5.1.1(iv)); app blocking starts only when you turn on the "Block apps" switch, which shows Apple's alert directly. The app also has a new icon.
+> DEVICES
+> Built for iPhone (iOS 16+, portrait). On iPad it runs in iPhone compatibility mode; nothing is turned off by device type.
+>
+> DEVICE CLOCK
+> If the device clock is moved backward, coin rewards pause until real time catches up, and the app says so. The timer and every feature keep working. No feature is enabled or disabled by date.
+>
+> CHANGES SINCE BUILD 3
+> - The Shop used to blur items of locked eras and call them "Mystery" items. They are now shown clearly with their real names and descriptions.  
+> - Removed an unused server-time check from the code. It never ran in the iOS app.  
+>
+> If something still looks hidden, please tell us which screen or behavior and we will fix it right away.
 
 **Ekran görüntüleri:** 6.9" (1320×2868 veya 1290×2796) iPhone boyutu yeterli; `docs/screenshots/` ve tanıtım videosu (App Preview, 886×1920) hazır.
 
@@ -75,6 +92,7 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 | 2.1 Tamamlanmışlık | Yer tutucu e-posta | **Senin yapman gereken:** 1. bölüm, madde 1 |
 | 2.3 Doğru açıklama | Sahte kullanıcılar (Arkadaşlar sekmesi) | 1.8.1'de koddan tamamen kaldırıldı ✔ |
 | **5.6 Developer Code of Conduct** | **1.8.0 bu yüzden reddedildi.** Kapalı ama pakette duran Arkadaşlar/davet sistemi ve geliştirici paneli (logoya 5 kez dokunma) "incelemeden gizlenmiş özellik" sayıldı. | 1.8.1'de ikisi de koddan silindi, derleme kontrolü eklendi ✔. **Kural:** Yayın paketine kapalı/gizli özellik, gizli hareket, uzaktan açılan anahtar koyma. Bitmemiş özellik ayrı branch'te kalsın. |
+| 5.6 (tekrar) | Build 2 ve 3 de aynı metinle reddedildi; Apple özelliği belirtmedi. Mağazada kilitli ürünler bulanık ve "Mystery" adıyla görünüyordu, pakette kullanılmayan bir sunucu saati kodu vardı (kesin sebep oldukları bilinmiyor) | Build 4'te ikisi de düzeltildi ✔. Yine aynı ret gelirse App Review Board'a itiraz et (ret başına tek hak). |
 | 5.1.2 / Privacy manifest | `UserDefaults` kullanımı için `PrivacyInfo.xcprivacy` zorunlu | App ve MarmoShield hedeflerine eklendi ✔ (Xcode'da *Build Phases → Copy Bundle Resources* içinde göründüğünü kontrol et) |
 | 2.1 İnceleme erişimi | Dönemler 2–65 saat odakla açılıyor; inceleyen bunları göremez ve "gizli içerik" sanabilir | Journey'de kilitli bir döneme dokununca net bir önizleme açılıyor (oda, açıklama, tüm eşyalar ve fiyatları) ✔. İnceleme notunda da anlatıldı. |
 | 2.3.3 Ekran görüntüleri | Eski görüntülerde artık olmayan Friends sekmesi ve eski süre seçenekleri vardı | `docs/screenshots/` 1.8.1'den 1290×2796 (6.9") olarak yeniden üretildi ✔. **App Store Connect'tekileri de bunlarla değiştir.** |

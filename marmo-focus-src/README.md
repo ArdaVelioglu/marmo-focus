@@ -42,7 +42,7 @@ Stack: React 18 · Vite 6 · Tailwind CSS 4 (`@tailwindcss/vite`) · lucide-reac
 | Sessions | One flexible session card replaces the Focus / Short / Long tabs: presets 15m · 25m · 45m · 1h · 1.5h · 2h plus a 5–180 min slider. A break follows each session (one fifth of its length, 5–30 min, or a fixed length). | `components/views/FocusView.jsx`, `lib/economy.js`, `state/store.jsx` |
 | Coins | `coins = minutes × 1.012^(minutes − 5)`. The card shows the payout, the bonus multiplier and a curve of it. Giving up pays nothing. | `lib/economy.js` |
 | Shop | 88 items (was 40): each slot now has two variants, a new *small prop* slot sits in front of the marmoset, and every era has two outfits. One item per slot stands in the room; you keep everything you buy. | `data/shop.js`, `components/art/items2.jsx`, `components/art/Marmoset.jsx`, `components/Room.jsx` |
-| Teasers | Locked eras show their items blurred under drifting fog with a lock, price and time to unlock. Each unlocked shop page ends with a "Coming up" strip for the next era. | `components/views/ShopView.jsx`, `index.css` (`.teaser-*`) |
+| Teasers | Locked eras show their items with a lock, name, price and time to unlock. Each unlocked shop page ends with a "Coming up" strip for the next era. | `components/views/ShopView.jsx` |
 | Pet name | Name your marmoset in onboarding, from the name chip on the room, or in Settings → Your Marmoset. | `components/PetNameSheet.jsx`, `state/store.jsx` |
 | Saves | 1.0 saves upgrade on load: the old focus length becomes the session length and owned, visible decor gets placed. | `state/store.jsx` → `load()` |
 
@@ -130,7 +130,7 @@ src/
 | Change | Files |
 |---|---|
 | **Breaks off by default.** No break suggestion after a session; turn it on in Settings → Breaks. Older saves are switched off once and a leftover break card is cleared. | `state/store.jsx` |
-| **Clock guard.** Rewards use trusted time (`lib/clock.js` → `now()`). A clock jump while the app is open is cancelled out; turning the clock back pauses coins, streaks and the daily bonus until real time catches up, with a banner on the Focus tab. Set `TIME_URL` to a server endpoint (`{ now: <ms> }` or any `Date` header) to also cover changes made while the app is closed; the web build uses its own origin automatically. | `lib/clock.js`, `hooks/useClockLock.js` |
+| **Clock guard.** Rewards use trusted time (`lib/clock.js` → `now()`). A clock jump while the app is open is cancelled out; turning the clock back pauses coins, streaks and the daily bonus until real time catches up, with a banner on the Focus tab. | `lib/clock.js`, `hooks/useClockLock.js` |
 | **Focus Guard.** Leaving Marmo for more than 10 s during a session wakes the marmoset (grumpy face) and the session pays plain minutes, no bonus. Only time the phone was awake counts, so locking the screen is fine. Toggle in Settings → Focus. | `hooks/useFocusGuard.js`, `art/Marmoset.jsx` |
 | **Notifications.** "Session complete" at the end time and a nudge a moment after you leave mid-session. Uses Capacitor Local Notifications in the app, the Notification API on the web. Toggle in Settings → Focus (asks permission). | `lib/notifications.js`, `App.jsx` |
 | **Durable saves.** Each save also goes to Capacitor Preferences (app) or IndexedDB (web, with `navigator.storage.persist()`); if localStorage is wiped, the newer copy is restored on launch. | `lib/storage.js`, `state/store.jsx` |
@@ -188,8 +188,10 @@ Wrap UI text in `t('English text', { vars })` (or `tp(n, one, other)` for plural
 
 | Change | Files |
 |---|---|
-| **Removed the unfinished Friends / invite system and the developer tools from the app.** They were switched off in release builds but their code and texts were still inside the app bundle, which App Review read as features hidden from review. The code is kept on the `archive/friends-and-devtools` branch. | `state/store.jsx`, `App.jsx`, `TabBar.jsx`, `FocusView.jsx`, `SettingsView.jsx`, `i18n/` |
+| **Removed the unfinished Friends / invite system and the developer tools from the app.** They were switched off in release builds but their code and texts were still inside the app bundle, which App Review read as features hidden from review. | `state/store.jsx`, `App.jsx`, `TabBar.jsx`, `FocusView.jsx`, `SettingsView.jsx`, `i18n/` |
 | **Release check.** `npm run build` now fails if the bundle contains developer-tool or friends/invite code or texts. | `scripts/check-release.mjs` |
+| **Locked items shown clearly (build 4).** The Shop no longer blurs or hides the names of items from locked eras; each shows its art, name, description, price and unlock time. | `views/ShopView.jsx`, `i18n/strings-ui.js`, `index.css` |
+| **No network code (build 4).** The optional server-time check is gone; the clock guard works only on the device. | `lib/clock.js` |
 | **5-minute sessions.** The shortest session is now 5 minutes (new 5m preset). Sessions up to 15 min pay 1 coin per minute; the bonus curve above 15 min is unchanged. | `lib/economy.js` |
 | **Era preview.** Tap a locked era on the Journey tab to see its room and every item it adds to the Shop. | `views/JourneyView.jsx` |
 | **New screenshots** from 1.8.1 at App Store size (1290×2796). | `docs/screenshots/` |

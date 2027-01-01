@@ -49,7 +49,7 @@ export default function ShopView({ notify }) {
             <span className="grid place-items-center w-10 h-10 rounded-full bg-fill2 shrink-0"><Lock size={18} /></span>
             <div className="min-w-0">
               <p className="t-subhead font-semibold">{t('{era} is still in the future', { era: t(era.name) })}</p>
-              <p className="t-footnote text-label2 mt-0.5">{t('Focus {time} more to travel here and reveal its collection.', { time: fmtHours(minutesTo(era)) })}</p>
+              <p className="t-footnote text-label2 mt-0.5">{t('Unlocks after {h} hours of total focus ({time} to go). Then all of its items can be bought with Banana Coins.', { h: era.hours, time: fmtHours(minutesTo(era)) })}</p>
             </div>
           </div>
           <div className="mt-3 h-1.5 rounded-full bg-fill2 overflow-hidden">
@@ -69,7 +69,7 @@ export default function ShopView({ notify }) {
         <p className="t-footnote text-label2 px-8 mt-4 text-center">{t('Outfits travel with {pet}. Wear any of them in any era.', { pet: state.petName })}</p>
       )}
 
-      {/* Coming up: a fogged peek at the next era */}
+      {/* Coming up: the next era's items */}
       {unlocked && nextLocked && (
         <section className="mt-7" aria-label={t('Coming up in {era}', { era: t(nextLocked.name) })}>
           <button onClick={() => setEraId(nextLocked.id)} className="w-full flex items-end justify-between px-4 text-left">
@@ -119,20 +119,19 @@ function ItemCard({ item, onOpen }) {
   );
 }
 
-/** Locked future item: blurred art under drifting fog, a lock, and its category. */
+/** Item of a locked era: shown clearly with its name and price, plus a lock. */
 function TeaserCard({ item, onOpen, compact = false }) {
   const era = eraById(item.era);
   return (
-    <button onClick={onOpen} className="pressable w-full text-left card !rounded-[24px] overflow-hidden flex flex-col" aria-label={t('Locked {slot} from {era}', { slot: t(SLOT_LABEL[item.slot]), era: t(era.name) })}>
+    <button onClick={onOpen} className="pressable w-full text-left card !rounded-[24px] overflow-hidden flex flex-col">
       <div className="relative aspect-square overflow-hidden" style={{ background: `linear-gradient(180deg, ${era.scene.wall[0]}, ${era.scene.wall[1]})` }}>
-        <div className={`absolute inset-0 ${compact ? 'p-3' : 'p-4'} teaser-art`}><ItemThumb item={item} /></div>
-        <div className="absolute inset-0 teaser-fog" />
-        <span className={`absolute inset-0 m-auto grid place-items-center rounded-full bg-black/40 text-white backdrop-blur-md ${compact ? 'w-9 h-9' : 'w-11 h-11'}`}>
-          <Lock size={compact ? 15 : 18} strokeWidth={2.4} />
+        <div className={`absolute inset-0 ${compact ? 'p-3' : 'p-4'}`}><ItemThumb item={item} /></div>
+        <span role="img" aria-label={t('Locked')} className="absolute right-2 top-2 grid place-items-center w-7 h-7 rounded-full bg-black/40 text-white backdrop-blur-md">
+          <Lock size={14} strokeWidth={2.4} />
         </span>
       </div>
       <div className={compact ? 'p-2.5' : 'p-3 pt-2.5'}>
-        <p className={`${compact ? 't-footnote' : 't-subhead'} font-semibold leading-tight truncate text-label2`}>{t('Mystery {slot}', { slot: t(SLOT_LABEL[item.slot]).toLowerCase() })}</p>
+        <p className={`${compact ? 't-footnote' : 't-subhead'} font-semibold leading-tight truncate text-label2`}>{t(item.name)}</p>
         <p className="t-caption text-label3 mt-0.5 flex items-center gap-1 tabular"><BananaCoin size={12} />{num(item.price)}</p>
       </div>
     </button>
@@ -154,16 +153,17 @@ function ItemSheet({ id, onClose, notify }) {
   if (!unlocked) {
     const togo = Math.max(0, era.hours * 60 - state.focusMinutes);
     return (
-      <Sheet open onClose={onClose} title={t('Locked')} detent="medium">
+      <Sheet open onClose={onClose} title={t(item.name)} detent="medium">
         <div className="px-4">
           <div className="relative rounded-[20px] overflow-hidden aspect-[6/5]">
-            <div className="absolute inset-0 teaser-art"><Room era={era} placed={{ [item.slot]: item.id }} outfit={item.type === 'outfit' ? item.id : null} /></div>
-            <div className="absolute inset-0 teaser-fog" />
-            <span className="absolute inset-0 m-auto grid place-items-center w-14 h-14 rounded-full bg-black/40 text-white backdrop-blur-md"><Lock size={24} /></span>
+            <div className="absolute inset-0"><Room era={era} placed={{ [item.slot]: item.id }} outfit={item.type === 'outfit' ? item.id : null} /></div>
+            <span role="img" aria-label={t('Locked')} className="absolute right-3 top-3 grid place-items-center w-9 h-9 rounded-full bg-black/40 text-white backdrop-blur-md"><Lock size={17} /></span>
           </div>
           <p className="t-footnote text-label2 font-medium mt-4">{t(era.name)} · {t(SLOT_LABEL[item.slot])}</p>
-          <h3 className="t-title2 mt-0.5">{t('Something is waiting in {era}', { era: t(era.name) })}</h3>
-          <p className="t-subhead text-label2 mt-1">{t('Focus {time} more to travel there and reveal it. It costs {n} Banana Coins.', { time: fmtHours(togo), n: num(item.price) })}</p>
+          <h3 className="t-title2 mt-0.5">{t(item.name)}</h3>
+          <p className="t-subhead text-label2 mt-1">{t(item.desc)}</p>
+          <p className="t-subhead font-semibold mt-2 flex items-center gap-1 tabular"><BananaCoin size={18} />{num(item.price)}</p>
+          <p className="t-footnote text-label2 mt-2">{t('Unlocks after {h} hours of total focus ({time} to go). Then all of its items can be bought with Banana Coins.', { h: era.hours, time: fmtHours(togo) })}</p>
           <div className="mt-4 h-1.5 rounded-full bg-fill2 overflow-hidden">
             <div className="h-full rounded-full bg-tint" style={{ width: `${Math.min(100, (state.focusMinutes / 60 / era.hours) * 100)}%` }} />
           </div>

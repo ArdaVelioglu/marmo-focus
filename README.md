@@ -33,7 +33,7 @@ npm run build    # production build in dist/
 npm run ios:sync # build and copy into the iOS (Capacitor) project
 ```
 
-Developer tools (coin injector, era switcher, timer speed-up) are available in `npm run dev` only. See [`marmo-focus-src/README.md`](marmo-focus-src/README.md) for the full feature notes and project structure.
+See [`marmo-focus-src/README.md`](marmo-focus-src/README.md) for the full feature notes and project structure.
 
 ## Credits and privacy
 

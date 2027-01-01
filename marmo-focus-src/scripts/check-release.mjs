@@ -5,8 +5,9 @@
 // bundle look like functionality hidden from review (guideline 5.6), so they must not ship at all.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 
 const FORBIDDEN = [
   /developer mode/i, /developer panel/i, /dev\/(?:toggle|coins|era|speed|minutes|unlockAll|finish|streak|daily)/,
