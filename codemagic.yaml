@@ -19,9 +19,8 @@ workflows:
     environment: &env
       groups:
         - marmo_signing
-      node: 20
-      # shortcut: Xcode 27 builds crash at launch without UIScene; move past 26 after upgrading to Capacitor 8.5.
-      xcode: 26.6
+      node: 22
+      xcode: latest
       vars: &vars
         PROFILE_TYPE: IOS_APP_STORE
         XCODE_PROJECT: marmo-focus-src/ios/App/App.xcodeproj

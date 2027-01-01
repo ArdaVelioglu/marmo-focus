@@ -12,7 +12,7 @@ Bu dosya, uygulamayı App Store'a göndermeden önce yapılması gerekenleri, Ap
 | 4 | Paket kimliğini (Bundle ID) onayla: `com.ardavelioglu.marmofocus`. Apple Developer hesabında aynısını oluştur. | `capacitor.config.json`, Xcode → Signing |
 | 5 | App Store'da ve TÜRKPATENT/EUIPO/USPTO'da "Marmo Focus" adının boş olduğunu kontrol et. | — |
 
-## 2. iOS derlemesi (Mac + Xcode 16 gerekir)
+## 2. iOS derlemesi (Mac + Xcode 26 veya üstü, Node 22 veya üstü gerekir)
 
 ```bash
 cd marmo-focus-src
@@ -28,7 +28,7 @@ Xcode'da **üç hedefin her birinde** (App, MarmoMonitor, MarmoShield) → *Sign
 | Parça | Dosya | Görevi |
 |---|---|---|
 | Eklenti (Swift) | `ios/App/App/AppBlockPlugin.swift` | İzin ister, Apple'ın uygulama seçicisini açar, seans boyunca kilitler |
-| Kayıt | `ios/App/App/MainViewController.swift` | Eklentiyi Capacitor'a tanıtır (Main.storyboard bu sınıfı kullanır) |
+| Kayıt | `ios/App/App/MainViewController.swift` | Eklentiyi Capacitor'a tanıtır (`SceneDelegate.swift` bu sınıfı açar) |
 | Monitor uzantısı | `ios/App/MarmoMonitor/` (`com.ardavelioglu.marmofocus.monitor`) | Seans bitince kilidi açar; uygulama kapalı olsa da çalışır |
 | Shield uzantısı | `ios/App/MarmoShield/` (`com.ardavelioglu.marmofocus.shield`) | Engelli uygulamada "{pet} uyuyor 💤" ekranı |
 | İzinler | `*.entitlements` | `com.apple.developer.family-controls` + App Group `group.com.ardavelioglu.marmofocus` |
@@ -94,7 +94,7 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 | 2.3 Doğru açıklama | Sahte kullanıcılar (Arkadaşlar sekmesi) | 1.8.1'de koddan tamamen kaldırıldı ✔ |
 | **5.6 Developer Code of Conduct** | **1.8.0 bu yüzden reddedildi.** Kapalı ama pakette duran Arkadaşlar/davet sistemi ve geliştirici paneli (logoya 5 kez dokunma) "incelemeden gizlenmiş özellik" sayıldı. | 1.8.1'de ikisi de koddan silindi, derleme kontrolü eklendi ✔. **Kural:** Yayın paketine kapalı/gizli özellik, gizli hareket, uzaktan açılan anahtar koyma. Bitmemiş özellik ayrı branch'te kalsın. |
 | 5.6 (tekrar) | Build 2 ve 3 de aynı metinle reddedildi; Apple özelliği belirtmedi. Mağazada kilitli ürünler bulanık ve "Mystery" adıyla görünüyordu, pakette kullanılmayan bir sunucu saati kodu vardı (kesin sebep oldukları bilinmiyor) | Build 4'te ikisi de düzeltildi, build 5'te de var ✔. Yine aynı ret gelirse App Review Board'a itiraz et (ret başına tek hak). |
-| 2.1 Açılışta çökme | Codemagic `xcode: latest` ile Xcode 27'ye geçti; iOS 27 SDK'sı `UIScene` istiyor, Capacitor 7 desteklemiyor. Build 4 iPhone'da siyah ekran verip kapandı, build 3 de aynı SDK ile derlendi | Xcode 26.6'ya sabitlendi, build 5 gerçek iPhone'da açıldı ✔. **Build 3 ve 4'ü gönderme.** Apple iOS 27 SDK'sını zorunlu kılmadan önce Capacitor 8.5'e geç. |
+| 2.1 Açılışta çökme | Codemagic `xcode: latest` ile Xcode 27'ye geçti; iOS 27 SDK'sı `UIScene` istiyor, Capacitor 7 desteklemiyordu. Build 4 iPhone'da siyah ekran verip kapandı, build 3 de aynı SDK ile derlendi | Build 5 Xcode 26.6 ile derlendi ve gerçek iPhone'da açıldı ✔. **Build 3 ve 4'ü gönderme.** Sonraki derlemeler için Capacitor 8.7 ve `UIScene`'e geçildi, Xcode sabitlemesi kaldırıldı. **Yapman gereken:** Xcode 27 ile derlenen ilk build'i göndermeden önce gerçek iPhone'da dene. |
 | 5.1.2 / Privacy manifest | `UserDefaults` kullanımı için `PrivacyInfo.xcprivacy` zorunlu | App ve MarmoShield hedeflerine eklendi ✔ (Xcode'da *Build Phases → Copy Bundle Resources* içinde göründüğünü kontrol et) |
 | 2.1 İnceleme erişimi | Dönemler 2–65 saat odakla açılıyor; inceleyen bunları göremez ve "gizli içerik" sanabilir | Journey'de kilitli bir döneme dokununca net bir önizleme açılıyor (oda, açıklama, tüm eşyalar ve fiyatları) ✔. İnceleme notunda da anlatıldı. |
 | 2.3.3 Ekran görüntüleri | Eski görüntülerde artık olmayan Friends sekmesi ve eski süre seçenekleri vardı | `docs/screenshots/` 1.8.1'den 1290×2796 (6.9") olarak yeniden üretildi ✔. **App Store Connect'tekileri de bunlarla değiştir.** |
