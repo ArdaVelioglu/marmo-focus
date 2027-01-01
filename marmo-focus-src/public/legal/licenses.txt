@@ -230,7 +230,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ========================================================================
-@capacitor/core 7.6.10 — MIT
+@capacitor/core 8.7.2 — MIT
 ========================================================================
 
 MIT License
@@ -256,7 +256,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-@capacitor/haptics 7.0.5 — MIT
+@capacitor/haptics 8.0.3 — MIT
 ========================================================================
 
 Copyright 2020-present Ionic
@@ -284,7 +284,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-@capacitor/local-notifications 7.0.7 — MIT
+@capacitor/local-notifications 8.3.2 — MIT
 ========================================================================
 
 Copyright 2020-present Ionic
@@ -312,7 +312,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-@capacitor/preferences 7.0.4 — MIT
+@capacitor/preferences 8.0.2 — MIT
 ========================================================================
 
 Copyright 2020-present Ionic
