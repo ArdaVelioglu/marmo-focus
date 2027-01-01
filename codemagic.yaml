@@ -16,15 +16,17 @@ workflows:
     max_build_duration: 60
     integrations:
       app_store_connect: marmo_asc
-    environment:
+    environment: &env
       groups:
         - marmo_signing
       node: 20
-      xcode: latest
-      vars:
+      # shortcut: Xcode 27 builds crash at launch without UIScene; move past 26 after upgrading to Capacitor 8.5.
+      xcode: 26.6
+      vars: &vars
+        PROFILE_TYPE: IOS_APP_STORE
         XCODE_PROJECT: marmo-focus-src/ios/App/App.xcodeproj
         XCODE_SCHEME: App
-    scripts:
+    scripts: &scripts
       - name: Install packages and build the web app
         working_directory: marmo-focus-src
         script: |
@@ -65,7 +67,7 @@ workflows:
 
           keychain initialize
           for id in com.ardavelioglu.marmofocus com.ardavelioglu.marmofocus.monitor com.ardavelioglu.marmofocus.shield; do
-            app-store-connect fetch-signing-files "$id" --type IOS_APP_STORE --create --certificate-key "@file:$KEY_FILE"
+            app-store-connect fetch-signing-files "$id" --type "$PROFILE_TYPE" --create --certificate-key "@file:$KEY_FILE"
           done
           rm -f "$KEY_FILE"
           keychain add-certificates
@@ -73,7 +75,7 @@ workflows:
       - name: Build the .ipa
         script: |
           xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
-    artifacts:
+    artifacts: &artifacts
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
     publishing:
@@ -81,3 +83,20 @@ workflows:
         auth: integration
         submit_to_testflight: false
         submit_to_app_store: false
+
+  # Installs directly on registered iPhones, without TestFlight or App Review.
+  # Register the iPhone's UDID at developer.apple.com → Devices before building, and delete the old
+  # ad hoc profiles there when adding another iPhone, so new ones are created with every device.
+  ios-adhoc:
+    name: iOS ad hoc (registered iPhones)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: marmo_asc
+    environment:
+      <<: *env
+      vars:
+        <<: *vars
+        PROFILE_TYPE: IOS_APP_ADHOC
+    scripts: *scripts
+    artifacts: *artifacts

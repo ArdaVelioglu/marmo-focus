@@ -54,7 +54,7 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 | **Export Compliance** | Şifreleme yok (Info.plist'te beyan edildi) |
 | **Sign-in required?** | Hayır — kullanıcı "Start as Guest" ile hemen başlar. |
 
-**App Review Notes (1.8.1, build 4):** App Store Connect → sürüm sayfası → *App Review Information → Notes*
+**App Review Notes (1.8.1, build 5):** App Store Connect → sürüm sayfası → *App Review Information → Notes*
 
 > Marmo Focus works fully offline and needs no account: tap "Start as Guest" to begin. "Create a Profile" only stores a display name on the device. The app has no server, no remote configuration, no analytics and makes no network requests, so nothing can be switched on or off after review. It behaves the same in every country, on every date and on every device.
 >
@@ -78,6 +78,7 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 > If the device clock is moved backward, coin rewards pause until real time catches up, and the app says so. The timer and every feature keep working. No feature is enabled or disabled by date.
 >
 > CHANGES SINCE BUILD 3
+> - Fixed a crash at launch. Build 3 was built with the iOS 27 SDK and could close on a black screen before showing anything. Build 5 was tested on an iPhone with iOS 27.2.1.  
 > - The Shop used to blur items of locked eras and call them "Mystery" items. They are now shown clearly with their real names and descriptions.  
 > - Removed an unused server-time check from the code. It never ran in the iOS app.  
 >
@@ -92,7 +93,8 @@ Projede hazır olanlar: yalnızca iPhone, yalnızca dikey ekran, uygulama ikonu,
 | 2.1 Tamamlanmışlık | Yer tutucu e-posta | **Senin yapman gereken:** 1. bölüm, madde 1 |
 | 2.3 Doğru açıklama | Sahte kullanıcılar (Arkadaşlar sekmesi) | 1.8.1'de koddan tamamen kaldırıldı ✔ |
 | **5.6 Developer Code of Conduct** | **1.8.0 bu yüzden reddedildi.** Kapalı ama pakette duran Arkadaşlar/davet sistemi ve geliştirici paneli (logoya 5 kez dokunma) "incelemeden gizlenmiş özellik" sayıldı. | 1.8.1'de ikisi de koddan silindi, derleme kontrolü eklendi ✔. **Kural:** Yayın paketine kapalı/gizli özellik, gizli hareket, uzaktan açılan anahtar koyma. Bitmemiş özellik ayrı branch'te kalsın. |
-| 5.6 (tekrar) | Build 2 ve 3 de aynı metinle reddedildi; Apple özelliği belirtmedi. Mağazada kilitli ürünler bulanık ve "Mystery" adıyla görünüyordu, pakette kullanılmayan bir sunucu saati kodu vardı (kesin sebep oldukları bilinmiyor) | Build 4'te ikisi de düzeltildi ✔. Yine aynı ret gelirse App Review Board'a itiraz et (ret başına tek hak). |
+| 5.6 (tekrar) | Build 2 ve 3 de aynı metinle reddedildi; Apple özelliği belirtmedi. Mağazada kilitli ürünler bulanık ve "Mystery" adıyla görünüyordu, pakette kullanılmayan bir sunucu saati kodu vardı (kesin sebep oldukları bilinmiyor) | Build 4'te ikisi de düzeltildi, build 5'te de var ✔. Yine aynı ret gelirse App Review Board'a itiraz et (ret başına tek hak). |
+| 2.1 Açılışta çökme | Codemagic `xcode: latest` ile Xcode 27'ye geçti; iOS 27 SDK'sı `UIScene` istiyor, Capacitor 7 desteklemiyor. Build 4 iPhone'da siyah ekran verip kapandı, build 3 de aynı SDK ile derlendi | Xcode 26.6'ya sabitlendi, build 5 gerçek iPhone'da açıldı ✔. **Build 3 ve 4'ü gönderme.** Apple iOS 27 SDK'sını zorunlu kılmadan önce Capacitor 8.5'e geç. |
 | 5.1.2 / Privacy manifest | `UserDefaults` kullanımı için `PrivacyInfo.xcprivacy` zorunlu | App ve MarmoShield hedeflerine eklendi ✔ (Xcode'da *Build Phases → Copy Bundle Resources* içinde göründüğünü kontrol et) |
 | 2.1 İnceleme erişimi | Dönemler 2–65 saat odakla açılıyor; inceleyen bunları göremez ve "gizli içerik" sanabilir | Journey'de kilitli bir döneme dokununca net bir önizleme açılıyor (oda, açıklama, tüm eşyalar ve fiyatları) ✔. İnceleme notunda da anlatıldı. |
 | 2.3.3 Ekran görüntüleri | Eski görüntülerde artık olmayan Friends sekmesi ve eski süre seçenekleri vardı | `docs/screenshots/` 1.8.1'den 1290×2796 (6.9") olarak yeniden üretildi ✔. **App Store Connect'tekileri de bunlarla değiştir.** |
